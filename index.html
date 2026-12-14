@@ -23,11 +23,28 @@ button.pri{background:var(--accent);color:#fff;border-color:var(--accent);font-w
 .form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
 .form input{flex:1;font:inherit;font-size:14px;padding:8px 10px;border:2px solid var(--line);border-radius:6px}
 .form input:focus{outline:none;border-color:var(--accent)}
+
+.profile{display:flex;align-items:center;gap:14px;padding:16px 18px;margin-bottom:14px;
+  background:rgba(255,250,253,.94);border:1px solid #f2c9dc;border-radius:14px;
+  box-shadow:0 3px 12px rgba(190,110,150,.08)}
+.profile-icon{width:58px;height:58px;flex:0 0 58px;display:flex;align-items:center;
+  justify-content:center;border-radius:50%;background:linear-gradient(145deg,#ffe0ed,#fff4f8);
+  border:2px solid #f2bfd4;font-size:30px}
+.profile-name{font-size:16px;font-weight:700;color:#8f4569;margin-bottom:3px}
+.profile-desc{font-size:13px;color:#76596a;line-height:1.55}
 </style>
 </head>
 <body>
 <header><h1 id="title">イライザ風対話システム</h1></header>
 <div class="layout">
+
+  <section class="profile" aria-label="目白花子の自己紹介">
+    <div class="profile-icon" aria-hidden="true">🌸</div>
+    <div>
+      <div class="profile-name">目白 花子（めじろ はなこ）</div>
+      <p class="profile-desc">情報系学科に通う3年生です。授業やプログラミング、サークルなど、大学生活のことを気軽に聞いてください！</p>
+    </div>
+  </section>
   <div class="chat">
     <div class="log" id="log"></div>
     <form class="form" id="form">
@@ -221,7 +238,7 @@ function addMessage(who, text) {
   div.className = 'msg ' + who;
   const name = document.createElement('span');
   name.className = 'who';
-  name.textContent = who === 'me' ? 'あなた' : 'あたい';
+  name.textContent = who === 'me' ? 'あなた' : '目白花子';
   div.append(name, text);            // textContent 相当なので HTML は解釈されない
   $log.appendChild(div);
   $log.scrollTop = $log.scrollHeight;
